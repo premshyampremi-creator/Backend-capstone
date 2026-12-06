@@ -1,0 +1,53 @@
+// This file is part of Nand2Tetris.
+
+CHIP CPU {
+    IN inM[16], instruction[16], reset;
+    OUT outM[16], writeM, addressM[15], pc[15];
+
+    PARTS:
+    Not(in=instruction[15], out=isAinstruction);
+    Not(in=isAinstruction, out=isCinstruction);
+
+    And(a=isCinstruction, b=instruction[5], out=loadAfromALU);
+    Or(a=isAinstruction, b=loadAfromALU, out=loadA);
+    Mux16(a=instruction, b=aluOut, sel=loadAfromALU, out=aRegisterIn);
+    ARegister(in=aRegisterIn, load=loadA, out=aRegisterOut,
+        out[0..14]=addressM);
+
+    And(a=isCinstruction, b=instruction[4], out=loadD);
+    DRegister(in=aluOut, load=loadD, out=dRegisterOut);
+
+    And(a=isCinstruction, b=instruction[12], out=useM);
+    Mux16(a=aRegisterOut, b=inM, sel=useM, out=aluY);
+
+    ALU(
+        x=dRegisterOut,
+        y=aluY,
+        zx=instruction[11],
+        nx=instruction[10],
+        zy=instruction[9],
+        ny=instruction[8],
+        f=instruction[7],
+        no=instruction[6],
+        out=aluOut,
+        zr=zr,
+        ng=ng
+    );
+    Or16(a=false, b=aluOut, out=outM);
+
+    And(a=isCinstruction, b=instruction[3], out=writeM);
+
+    Or(a=zr, b=ng, out=zrOrNg);
+    Not(in=zrOrNg, out=positive);
+
+    And(a=ng, b=instruction[2], out=jumpLt);
+    And(a=zr, b=instruction[1], out=jumpEq);
+    And(a=positive, b=instruction[0], out=jumpGt);
+
+    Or(a=jumpLt, b=jumpEq, out=jumpLe);
+    Or(a=jumpLe, b=jumpGt, out=jump);
+    And(a=isCinstruction, b=jump, out=loadPC);
+
+    PC(in=aRegisterOut, load=loadPC, inc=true, reset=reset,
+        out[0..14]=pc);
+}
