@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" width="800" height="1000">
+  <rect width="800" height="1000" fill="#F2EBDD" />
+  <rect x="32" y="32" width="736" height="936" fill="none" stroke="#14110F" stroke-width="2" />
+  <line x1="32" y1="780" x2="768" y2="780" stroke="#14110F" stroke-width="2" />
+  <circle cx="400" cy="400" r="148" fill="none" stroke="#14110F" stroke-width="2" />
+  <circle cx="400" cy="400" r="56" fill="#E63926" />
+  <text x="400" y="868" text-anchor="middle" font-family="Georgia, serif" font-size="34" font-weight="700" fill="#14110F" letter-spacing="4">CARNIVAL EDITION</text>
+  <text x="400" y="914" text-anchor="middle" font-family="sans-serif" font-size="18" fill="#574E46" letter-spacing="3">CRAFTED OBJECT · ARCHIVE PLATE</text>
+</svg>

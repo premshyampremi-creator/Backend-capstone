@@ -1,0 +1,147 @@
+@import "tailwindcss";
+
+:root {
+  --bg-paper: #FAF6EE;
+  --bg-surface: #F2EBDD;
+  --bg-elevated: #FFFFFF;
+  --ink-primary: #14110F;
+  --ink-secondary: #574E46;
+  --accent-vermilion: #E63926;
+  --accent-orange: #F46B27;
+  --accent-gold: #D99B26;
+  --border-hairline: rgba(20, 17, 15, 0.16);
+  --border-strong: #14110F;
+  --font-display: 'Fraunces', Georgia, serif;
+  --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+}
+
+@layer base {
+  html,
+  body {
+    background-color: var(--bg-paper);
+    color: var(--ink-primary);
+    font-family: var(--font-sans);
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    font-style: normal;
+    overflow-wrap: break-word;
+    min-width: 0;
+  }
+
+  a,
+  button,
+  input,
+  select,
+  textarea,
+  [tabindex] {
+    outline-offset: 2px;
+  }
+
+  a:focus-visible,
+  button:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible,
+  [tabindex]:focus-visible {
+    outline: 2px solid var(--accent-vermilion);
+    outline-offset: 2px;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+  font-style: normal;
+  overflow-wrap: break-word;
+  min-width: 0;
+}
+
+.font-sans-editorial {
+  font-family: var(--font-sans);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.editorial-transition-colors {
+  transition-property: color, background-color, border-color;
+  transition-duration: 160ms;
+  transition-timing-function: ease-out;
+}
+
+.editorial-card-media img {
+  transition-property: transform;
+  transition-duration: 320ms;
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+.editorial-card:hover .editorial-card-media img {
+  transform: scale(1.03);
+}
+
+@keyframes carnival-marquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  animation: carnival-marquee 30s linear infinite;
+}
+
+.marquee-track[data-paused='true'] {
+  animation-play-state: paused;
+}
+
+@keyframes carnival-pulse {
+  0%,
+  100% {
+    opacity: 0.35;
+    transform: scaleX(0.92);
+  }
+  50% {
+    opacity: 1;
+    transform: scaleX(1);
+  }
+}
+
+.editorial-pulse-bar {
+  animation: carnival-pulse 1.2s ease-in-out infinite;
+  transform-origin: left center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track {
+    animation: none;
+    transform: translate3d(0, 0, 0);
+  }
+
+  .editorial-card-media img {
+    transition: none;
+  }
+
+  .editorial-card:hover .editorial-card-media img {
+    transform: none;
+  }
+
+  .editorial-pulse-bar {
+    animation: none;
+    opacity: 0.8;
+    transform: none;
+  }
+}
