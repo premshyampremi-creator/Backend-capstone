@@ -1,8 +1,8 @@
 # Corrected Capstone — Make the Computer Draw a Box
 
-**Student:** Rohit Kaushish  
-**Roll No.:** 2501010289  
-**K:** 89
+**Student:** Prem
+**Roll No.:** 2501060094
+
 
 ## Required dimensions
 - Start row: 89
